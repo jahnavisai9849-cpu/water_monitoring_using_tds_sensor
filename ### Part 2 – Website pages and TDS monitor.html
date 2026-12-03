@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaShield | Water Testing, Preservation & Conservation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #087eaa;
+    --dark: #063b55;
+    --green: #159b76;
+    --light: #eaf8fc;
+    --white: #ffffff;
+    --text: #294653;
+}
+
+body {
+    background: #f5fbfd;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 15px rgba(0,0,0,.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--green);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    background: transparent;
+    border: none;
+    padding: 9px 12px;
+    cursor: pointer;
+    color: var(--dark);
+    font-weight: bold;
+    border-radius: 6px;
+}
+
+nav button:hover,
+nav button.active {
+    background: var(--light);
+    color: var(--blue);
+}
+
+.page {
+    display: none;
+    min-height: 75vh;
+}
+
+.page.active {
+    display: block;
+}
+
+.hero {
+    min-height: 480px;
+    padding: 90px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(120deg, #063b55, #087eaa, #159b76);
+    color: white;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 60px);
+    max-width: 750px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 680px;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 5px;
+}
+
+.btn:hover {
+    opacity: .88;
+}
+
+.btn-blue {
+    background: var(--blue);
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-light {
+    background: var(--light);
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h2 {
+    color: var(--dark);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.heading p {
+    max-width: 750px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    border: 1px solid #e0eef2;
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 15px;
+}
+
+.card ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.card li {
+    margin-bottom: 7px;
+}
+
+.icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.banner {
+    background: linear-gradient(110deg, var(--dark), var(--green));
+    padding: 35px;
+    color: white;
+    border-radius: 12px;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.banner h2 {
+    margin-bottom: 10px;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-left: 5px solid var(--green);
+    border-radius: 8px;
+}
+
+.step h3 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+/* TDS DASHBOARD */
+
+.tds-dashboard {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(135deg, #063b55, #087eaa);
+    color: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+
+.tds-number {
+    font-size: 65px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.tds-number small {
+    font-size: 20px;
+}
+
+.status {
+    display: inline-block;
+    padding: 9px 22px;
+    border-radius: 25px;
+    background: rgba(255,255,255,.18);
+    font-weight: bold;
+    margin: 10px;
+}
+
+.meter {
+    height: 16px;
+    border-radius: 20px;
+    background: linear-gradient(to right, #42dfaa 0%, #42dfaa 20%, #f5c95d 20%, #f5c95d 60%, #ff807b 60%, #ff807b 100%);
+    margin: 30px 0 10px;
+}
+
+.meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.message {
+    margin-top: 18px;
+    font-size: 14px;
+    color: #e4f5fb;
+}
+
+/* CODE DISPLAY */
+
+.code-panel {
+    background: #101d2b;
+    color: #d9f7e8;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+pre {
+    white-space: pre;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.warning {
+    background: #fff5d9;
+    border-left: 5px solid #e2a62b;
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 6px;
+}
+
+@media(max-width: 750px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 7px;
+    }
+
+    .section {
+        padding: 45px 5%;
+    }
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .tds-dashboard {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💧 Aqua<span>Shield</span></div>
+
+    <nav>
+        <button class="active" onclick="showPage('home',this)">Home</button>
+        <button onclick="showPage('about',this)">About</button>
+        <button onclick="showPage('testing',this)">Live TDS</button>
+        <button onclick="showPage('problems',this)">Water Problems</button>
+        <button onclick="showPage('solutions',this)">Solutions</button>
+        <button onclick="showPage('preservation',this)">Preservation</button>
+        <button onclick="showPage('arduino',this)">Arduino Code</button>
+        <button onclick="showPage('action',this)">Action Plan</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h1>Every Drop Counts. Every Action Matters.</h1>
+
+        <p>
+            AquaShield is a water awareness and monitoring project
+            that combines TDS sensor-based water testing with
+            water preservation and conservation practices.
+        </p>
+
+        <div>
+            <button class="btn" onclick="showPage('testing')">
+                Explore Live TDS Monitor
+            </button>
+
+            <button class="btn btn-blue" onclick="showPage('preservation')">
+                Protect Water Resources
+            </button>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="heading">
+            <h2>Welcome to AquaShield</h2>
+            <p>
+                Understanding water quality and protecting water
+                resources are important steps towards a sustainable future.
+            </p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <div class="icon">💧</div>
+                <h3>Water Testing</h3>
+                <p>
+                    Monitor the approximate Total Dissolved Solids
+                    value using an Arduino-based TDS sensor.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🌱</div>
+                <h3>Water Preservation</h3>
+                <p>
+                    Protect rivers, lakes, ponds and groundwater
+                    from pollution and depletion.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">♻️</div>
+                <h3>Water Conservation</h3>
+                <p>
+                    Reduce water wastage and encourage efficient
+                    water usage in daily life.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section section-light">
+        <div class="heading">
+            <h2>Our Project Objectives</h2>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>01. Monitor Water</h3>
+                <p>Measure and display approximate TDS readings.</p>
+            </div>
+
+            <div class="card">
+                <h3>02. Create Awareness</h3>
+                <p>Explain common water-quality and water-management issues.</p>
+            </div>
+
+            <div class="card">
+                <h3>03. Encourage Conservation</h3>
+                <p>Promote practical methods to save water.</p>
+            </div>
+
+            <div class="card">
+                <h3>04. Protect Resources</h3>
+                <p>Encourage responsible use of water resources.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT PAGE -->
+
+<section id="about" class="page">
+
+    <div class="section">
+        <div class="heading">
+            <h2>About AquaShield</h2>
+            <p>
+                An integrated educational project focusing on
+                water testing, preservation and conservation.
+            </p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Project Overview</h3>
+                <p>
+                    AquaShield uses an Arduino-based TDS sensor
+                    prototype to obtain an approximate measurement
+                    of total dissolved solids in water.
+                    The reading is displayed on an LCD and can
+                    also be transferred to a website through USB
+                    serial communication.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Why This Project?</h3>
+                <p>
+                    Water pollution, wastage and overuse of
+                    groundwater are important environmental
+                    challenges. This project combines basic
+                    water monitoring with awareness about
+                    responsible water management.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Expected Impact</h3>
+                <p>
+                    Improve awareness about water-quality
+                    indicators, encourage water-saving habits
+                    and motivate community participation.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LIVE TDS PAGE -->
+
+<section id="testing" class="page">
+
+    <div class="section">
+        <div class="heading">
+            <h2>Live TDS Monitoring</h2>
+            <p>
+                Connect your Arduino board to view the actual
+                TDS sensor reading on this website.
+            </p>
+        </div>
+
+        <div class="tds-dashboard">
+
+            <h2>💧 Water Quality Dashboard</h2>
+
+            <p>Approximate Total Dissolved Solids</p>
+
+            <div class="tds-number">
+                <span id="tdsValue">--</span>
+                <small>ppm</small>
+            </div>
+
+            <div class="status" id="tdsStatus">
+                WAITING FOR DATA
+            </div>
+
+            <div class="meter"></div>
+
+            <div class="meter-labels">
+                <span>0 ppm</span>
+                <span>200 ppm</span>
+                <span>600 ppm</span>
+                <span>1000+ ppm</span>
+            </div>
+
+            <br>
+
+            <button class="btn" onclick="connectArduino()">
+                Connect Arduino
+            </button>
+
+            <button class="btn btn-blue" onclick="demoReading()">
+                Demo Reading
+            </button>
+
+            <button class="btn" onclick="disconnectArduino()">
+                Disconnect
+            </button>
+
+            <p class="message" id="sensorMessage">
+                Waiting for Arduino connection.
+            </p>
+
+        </div>
+
+        <div class="warning">
+            <strong>Important:</strong>
+            TDS measurement alone cannot identify all contaminants
+            or confirm that water is safe for drinking.
+            These categories are for this project's demonstration
+            and are not a drinking-water safety certification.
+        </div>
+    </div>
+</section>
+
+<!-- WATER PROBLEMS PAGE -->
+
+<section id="problems" class="page">
+
+    <div class="section">
+        <div class="heading">
+            <h2>Major Water-Related Problems</h2>
+            <p>
+                Water resources face several challenges due to
+                pollution, wastage and unsustainable usage.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Water Pollution</h3>
+                <p>
+                    Industrial waste, sewage, plastics and
+                    chemicals contaminate rivers and lakes.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Water Scarcity</h3>
+                <p>
+                    Increasing demand and limited availability
+                    create difficulties in accessing water.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Groundwater Depletion</h3>
+                <p>
+                    Excessive extraction of groundwater can
+                    reduce underground water levels.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Water Wastage</h3>
+                <p>
+                    Leaking taps, overflowing tanks and
+                    careless usage waste valuable water.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Climate Change</h3>
+                <p>
+                    Changing rainfall patterns can increase
+                    drought and flooding risks.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Improper Waste Disposal</h3>
+                <p>
+                    Dumping garbage and chemicals into
+                    water bodies damages aquatic ecosystems.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WATER SOLUTIONS PAGE -->
+
+<section id="solutions" class="page">
+
+    <div class="section">
+        <div class="heading">
+            <h2>Water-Saving Solutions</h2>
+            <p>
+                Small changes in our daily activities can
+                contribute to reducing water wastage.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Rainwater Harvesting</h3>
+                <p>
+                    Collect rainwater from rooftops and
+                    store it or direct it into suitable
+                    groundwater recharge systems.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Repair Water Leaks</h3>
+                <p>
+                    Regularly inspect taps and pipelines
+                    and repair leakages immediately.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Efficient Irrigation</h3>
+                <p>
+                    Use drip irrigation and suitable
+                    watering schedules to reduce water loss.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Reuse Suitable Water</h3>
+                <p>
+                    Reuse suitable household rinse water
+                    for cleaning and gardening where appropriate.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Prevent Pollution</h3>
+                <p>
+                    Avoid throwing plastic, oil and
+                    chemicals into water bodies.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Spread Awareness</h3>
+                <p>
+                    Encourage families and communities
+                    to adopt water-saving habits.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PRESERVATION AND CONSERVATION PAGE -->
+
+<section id="preservation" class="page">
+
+    <div class="section">
+
+        <div class="heading">
+            <h2>Water Preservation & Conservation</h2>
+            <p>
+                Protecting water resources today ensures
+                their availability for future generations.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">🌊</div>
+                <h3>Water Preservation</h3>
+
+                <p>
+                    Water preservation means protecting
+                    natural water resources from pollution,
+                    damage and depletion.
+                </p>
+
+                <ul>
+                    <li>Protect rivers, lakes and ponds.</li>
+                    <li>Prevent water pollution.</li>
+                    <li>Protect groundwater resources.</li>
+                    <li>Maintain natural wetlands.</li>
+                    <li>Support rainwater harvesting.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="icon">♻️</div>
+                <h3>Water Conservation</h3>
+
+                <p>
+                    Water conservation means using water
+                    carefully, reducing wastage and
+                    improving efficiency.
+                </p>
+
+                <ul>
+                    <li>Turn off taps when not required.</li>
+                    <li>Repair leaking pipelines.</li>
+                    <li>Use water-efficient methods.</li>
+                    <li>Reuse suitable household water.</li>
+                    <li>Monitor daily water consumption.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section section-light">
+
+        <div class="heading">
+            <h2>Methods of Water Preservation</h2>
+            <p>
+                Important methods that help protect
+                natural water resources.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🌧️ Rainwater Harvesting</h3>
+                <p>
+                    Collect and store rainwater from
+                    rooftops using suitable filters and
+                    storage systems. It can also support
+                    groundwater recharge.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌱 Groundwater Recharge</h3>
+                <p>
+                    Recharge pits and suitable structures
+                    help rainwater enter the ground and
+                    replenish underground water sources.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌊 Protect Water Bodies</h3>
+                <p>
+                    Keep rivers, lakes, ponds and wetlands
+                    free from plastic waste, sewage and
+                    harmful chemicals.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🏭 Pollution Prevention</h3>
+                <p>
+                    Ensure proper treatment and disposal
+                    of industrial and domestic wastewater.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+
+        <div class="heading">
+            <h2>Methods of Water Conservation</h2>
+            <p>
+                Everyday practices that reduce unnecessary
+                water consumption.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🚰 Save Water at Home</h3>
+                <p>
+                    Close taps while brushing, take
+                    reasonable showers and avoid
+                    unnecessary water usage.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🔧 Repair Leaks</h3>
+                <p>
+                    Repair leaking taps, pipes and
+                    overhead tanks to prevent water loss.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌾 Drip Irrigation</h3>
+                <p>
+                    Deliver water directly near plant roots
+                    to reduce evaporation and unnecessary
+                    water usage.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>♻️ Safe Water Reuse</h3>
+                <p>
+                    Reuse suitable greywater for gardening
+                    and cleaning. Avoid using contaminated
+                    water for drinking or cooking.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="banner">
+            <h2>Save Water. Protect Nature. Secure the Future.</h2>
+            <p>
+                Water conservation is not only an individual
+                responsibility; it is a shared responsibility
+                of every community.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ARDUINO CODE PAGE -->
+
+<section id="arduino" class="page">
+
+    <div class="section">
+
+        <div class="heading">
+            <h2>Arduino TDS Sensor Integration</h2>
+            <p>
+                The Arduino reads the TDS sensor, displays
+                the result on the LCD and transmits the
+                reading to the AquaShield website.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Hardware Components</h3>
+                <p>
+                    Arduino board, TDS sensor, 16×2 I2C LCD,
+                    connecting wires and USB cable.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Sensor Connection</h3>
+                <p>
+                    TDS sensor analog output is connected
+                    to A1. LCD I2C address is 0x27.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Serial Communication</h3>
+                <p>
+                    The Arduino sends readings at 9600 baud
+                    through USB serial communication.
+                </p>
+            </div>
+
+        </div>
+
+        <h2 style="margin-top:35px;color:#063b55;">
+            Complete Arduino Program
+        </h2>
+
+        <div class="code-panel">
+<pre><code id="arduinoCode">#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+
+// Set the LCD address to 0x27 for a 16 chars and 2 line display
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+const int tdsSensorPin = A1; // TDS Sensor connected to analog pin A1
+
+void setup() {
+  lcd.init();          // Initialize the I2C LCD
+  lcd.backlight();     // Turn on the backlight
+  pinMode(tdsSensorPin, INPUT);
+
+  // Start serial communication with the website
+  Serial.begin(9600);
+}
+
+void loop() {
+  // Read analog value from electrical conductivity probe
+  int sensorValue = analogRead(tdsSensorPin);
+
+  // Convert analog reading (0 - 1023) to voltage (0V - 5V)
+  float voltage = sensorValue * (5.0 / 1023.0);
+
+  // Convert voltage into TDS value in Parts Per Million
+  float tdsValue = voltage * 200;
+
+  lcd.clear();
+  lcd.setCursor(0, 0);
+  lcd.print("TDS: ");
+  lcd.print((int)tdsValue);
+  lcd.print(" ppm");
+
+  lcd.setCursor(0, 1);
+
+  if (tdsValue &lt; 200) {
+    lcd.print("GOOD WATER");
+  } else if (tdsValue &lt;= 600) {
+    lcd.print("AVERAGE WATER");
+  } else {
+    lcd.print("POOR WATER");
+  }
+
+  // Send the reading to the AquaShield website
+  Serial.print("TDS = ");
+  Serial.print((int)tdsValue);
+  Serial.println(" ppm");
+
+  delay(1000);
+}</code></pre>
+        </div>
+
+        <button class="btn" onclick="copyArduinoCode()">
+            Copy Arduino Code
+        </button>
+
+        <div class="warning">
+            <strong>Note:</strong>
+            Upload this Arduino sketch using Arduino IDE.
+            The website reads its serial output; it does not
+            execute Arduino C++ directly.
+        </div>
+
+    </div>
+</section>
+
+<!-- ACTION PLAN PAGE -->
+
+<section id="action" class="page">
+
+    <div class="section">
+
+        <div class="heading">
+            <h2>Community Water Action Plan</h2>
+            <p>
+                A practical approach to improving
+                water awareness and responsible usage.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <h3>Step 1: Identify</h3>
+                <p>
+                    Identify water wastage, pollution
+                    and local water-related problems.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>Step 2: Create Awareness</h3>
+                <p>
+                    Conduct awareness programmes and
+                    explain water-saving practices.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>Step 3: Take Action</h3>
+                <p>
+                    Encourage rainwater harvesting,
+                    leak repairs and pollution prevention.
+                </p>
+            </div>
+
+            <div class="step">
+                <h3>Step 4: Monitor Progress</h3>
+                <p>
+                    Review activities and record
+                    improvements in water management.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="banner">
+            <h2>Our Goal: A Water-Smart Community</h2>
+            <p>
+                Through water testing, awareness and
+                conservation, we can contribute to
+                protecting valuable water resources.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <h2>💧 AquaShield</h2>
+    <p>Water Testing | Water Preservation | Water Conservation</p>
+    <p>Protect Water Today for a Better Tomorrow.</p>
+    <p>© 2026 AquaShield Educational Project</p>
+</footer>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    }
+
+    window.scrollTo(0, 0);
+}
+
+
+/* COPY ARDUINO CODE */
+
+function copyArduinoCode() {
+
+    const code = document.getElementById("arduinoCode").innerText;
+
+    navigator.clipboard.writeText(code)
+        .then(function() {
+            alert("Arduino code copied successfully!");
+        })
+        .catch(function() {
+            alert("Please select and copy the code manually.");
+        });
+}
+
+
+/* TDS MONITOR */
+
+let serialPort = null;
+let reader = null;
+let keepReading = false;
+
+
+function updateTDS(value, live) {
+
+    const tds = Math.round(value);
+
+    document.getElementById("tdsValue").innerText = tds;
+
+    let status;
+
+    if (tds < 200) {
+        status = "GOOD WATER";
+    }
+    else if (tds <= 600) {
+        status = "AVERAGE WATER";
+    }
+    else {
+        status = "POOR WATER";
+    }
+
+    document.getElementById("tdsStatus").innerText = status;
+
+    if (live) {
+        document.getElementById("sensorMessage").innerText =
+            "Connected - Live Arduino sensor reading received.";
+    }
+    else {
+        document.getElementById("sensorMessage").innerText =
+            "Demo reading only. Not actual sensor data.";
+    }
+}
+
+
+/* DEMO READING */
+
+function demoReading() {
+
+    if (keepReading) {
+        alert("Please disconnect Arduino before using demo mode.");
+        return;
+    }
+
+    const values = [150, 180, 245, 320, 450, 650, 720];
+
+    const randomValue =
+        values[Math.floor(Math.random() * values.length)];
+
+    updateTDS(randomValue, false);
+}
+
+
+/* EXTRACT TDS VALUE FROM SERIAL DATA */
+
+function extractTDS(line) {
+
+    const match = line.match(
+        /^\s*TDS\s*[:=]\s*(\d+(?:\.\d+)?)\s*(?:ppm)?\s*$/i
+    );
+
+    if (!match) {
+        return null;
+    }
+
+    return Number(match[1]);
+}
+
+
+/* CONNECT ARDUINO */
+
+async function connectArduino() {
+
+    if (!("serial" in navigator)) {
+
+        document.getElementById("sensorMessage").innerText =
+            "Web Serial is not supported. Use desktop Chrome or Edge through localhost or HTTPS.";
+
+        return;
+    }
+
+    try {
+
+        serialPort = await navigator.serial.requestPort();
+
+        await serialPort.open({
+            baudRate: 9600
+        });
+
+        keepReading = true;
+
+        document.getElementById("sensorMessage").innerText =
+            "Arduino connected. Waiting for sensor readings...";
+
+        const decoder = new TextDecoderStream();
+
+        const readableClosed =
+            serialPort.readable.pipeTo(decoder.writable);
+
+        reader = decoder.readable.getReader();
+
+        let buffer = "";
+
+        while (keepReading) {
+
+            const result = await reader.read();
+
+            if (result.done) {
+                break;
+            }
+
+            buffer += result.value;
+
+            const lines = buffer.split(/\r?\n/);
+
+            buffer = lines.pop() || "";
+
+            for (const line of lines) {
+
+                const reading = extractTDS(line);
+
+                if (reading !== null && Number.isFinite(reading)) {
+
+                    updateTDS(reading, true);
+                }
+            }
+        }
+
+        await readableClosed.catch(function() {});
+
+    }
+
+    catch (error) {
+
+        document.getElementById("sensorMessage").innerText =
+            "Connection failed. Check Arduino USB cable, COM port and 9600 baud setting.";
+    }
+
+}
+
+
+/* DISCONNECT ARDUINO */
+
+async function disconnectArduino() {
+
+    keepReading = false;
+
+    if (reader) {
+
+        try {
+            await reader.cancel();
+        }
+        catch(error) {}
+
+        reader = null;
+    }
+
+    if (serialPort) {
+
+        try {
+            await serialPort.close();
+        }
+        catch(error) {}
+
+        serialPort = null;
+    }
+
+    document.getElementById("tdsValue").innerText = "--";
+
+    document.getElementById("tdsStatus").innerText =
+        "WAITING FOR DATA";
+
+    document.getElementById("sensorMessage").innerText =
+        "Arduino disconnected. Waiting for connection.";
+
+}
+
+</script>
+
+</body>
+</html>
